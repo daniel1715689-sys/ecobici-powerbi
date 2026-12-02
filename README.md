@@ -1,215 +1,217 @@
-# ecobici-powerbi
-Análisis de viajes de Ecobici CDMX en Power BI
+English | [Español](README.es.md)
 
-# Ecobici CDMX: ¿dónde y cuándo faltan bicicletas?
+# Ecobici Mexico City: where and when do bikes run short?
 
-Análisis de los viajes de Ecobici en Power BI para identificar en qué
-estaciones y horarios faltan o sobran bicicletas.
+A Power BI analysis of Ecobici bike-share trips to identify which stations and
+times of day run short of bikes or end up with too many.
 
-![Página de resumen del reporte](images/portada.png)
+The report is in Spanish, as is the source data.
 
-![Demostración de la interactividad del reporte](images/demo.gif)
+![Report summary page](images/portada.png)
 
-[Ver el reporte completo en PDF](report/ecobici.pdf) · [Descargar el archivo de Power BI](report/ecobici.pbix)
+![Demo of the report's interactivity](images/demo.gif)
 
-## Páginas del reporte
+[View the full report as PDF](report/ecobici.pdf) · [Download the Power BI file](report/ecobici.pbix)
 
-| Página | Pregunta que responde |
+## Report pages
+
+| Page | Question it answers |
 | --- | --- |
-| Resumen | ¿Cuánto y cuándo se usa Ecobici? |
-| Estaciones | ¿Dónde faltan y dónde sobran bicicletas, y a qué hora? |
-| Usuarios y rutas | ¿Quién viaja, cuánto duran los viajes y entre qué estaciones? |
+| Resumen (Summary) | How much and when is Ecobici used? |
+| Estaciones (Stations) | Where do bikes run short or pile up, and at what time? |
+| Usuarios y rutas (Users and routes) | Who rides, how long do trips last, and between which stations? |
 
-Además, cada estación tiene una página de detalle (clic derecho → Obtener
-detalles) con sus salidas y llegadas por hora, y el mapa muestra un tooltip
-personalizado con el balance de la estación.
+Each station also has a drill-through detail page (right-click → Drill
+through) with its departures and arrivals by hour, and the map shows a custom
+tooltip with the station's balance.
 
-![Página de estaciones](images/estaciones.png)
+![Stations page](images/estaciones.png)
 
-![Página de usuarios y rutas](images/usuarios.png)
+![Users and routes page](images/usuarios.png)
 
-## Pregunta de negocio
+## Business question
 
-¿En qué estaciones y horarios debería Ecobici mover bicicletas para que no
-falten ni sobren?
+At which stations and times should Ecobici move bikes so that no station runs
+empty or full?
 
-## Hallazgos preliminares
+## Findings
 
-- **Uso diario:** en promedio se realizan 52,274 viajes por día.
-- **Duración:** un viaje dura en promedio 15.2 minutos, y casi no cambia de
-  un mes a otro (15.0 en enero, 15.2 en febrero y marzo).
-- **Uso laboral:** el 79.9% de los viajes ocurre de lunes a viernes, aunque esos
-  días son el 71% del periodo (64 de 90 días).
-- **Estaciones que acumulan bicicletas:** tres estaciones contiguas concentran
-  el mayor excedente del sistema.
+- **Daily use:** 52,274 trips per day on average.
+- **Duration:** the average trip lasts 15.2 minutes, and it barely changes from
+  month to month (15.0 in January, 15.2 in February and March).
+- **Commuting:** 79.9% of trips happen Monday to Friday, even though weekdays
+  are only 71% of the period (64 of 90 days).
+- **Stations that accumulate bikes:** three neighboring stations hold the
+  largest surplus in the system.
 
-| Estación | Salidas | Llegadas | Balance neto |
+| Station | Departures | Arrivals | Net balance |
 | --- | --- | --- | --- |
-| 271-272 · Jesus Garcia y Carlos J. Meneses | 27,604 | 48,251 | +20,647 |
-| 266-267 · Jesus Garcia y Carlos J. Meneses | 11,462 | 20,796 | +9,334 |
-| 273-274 · Luis Donaldo Colosio y Jesus Garcia | 14,880 | 20,980 | +6,100 |
+| 271-272 · Jesus Garcia y Carlos J. Meneses | 27,579 | 48,247 | +20,668 |
+| 266-267 · Jesus Garcia y Carlos J. Meneses | 11,424 | 20,793 | +9,369 |
+| 273-274 · Luis Donaldo Colosio y Jesus Garcia | 14,874 | 20,949 | +6,075 |
 
-  Las tres están junto a la terminal de Buenavista (tren suburbano y metro).
-  El filtro por franja horaria confirma que son viajes de conexión con el
-  transporte masivo (ver "Flujo diario").
+  All three are next to the Buenavista terminal (suburban train and metro).
+  Filtering by time of day confirms these are trips connecting with mass
+  transit (see "Daily flow").
 
-- **Estaciones que pierden bicicletas:** 376 estaciones tuvieron más salidas
-  que llegadas en el trimestre. Las de mayor déficit:
+- **Stations that lose bikes:** 376 stations had more departures than arrivals
+  over the quarter. The largest deficits:
 
-| Estación | Salidas | Llegadas | Balance neto |
+| Station | Departures | Arrivals | Net balance |
 | --- | --- | --- | --- |
 | 208 · Hesiodo y Lamartine | 29,686 | 25,128 | -4,558 |
 | 237-238 · Andres Bello y George Eliot | 17,375 | 13,826 | -3,549 |
 | 495 · Amado Nervo y Avenida de los Maestros | 16,610 | 13,251 | -3,359 |
 
-  Se concentran en el poniente de la red, sobre todo en Polanco.
+  They are concentrated in the western part of the network, especially in
+  Polanco.
 
-- **Uso por mes:** marzo fue el mes con más viajes, 8.1% arriba de febrero.
-  Febrero casi iguala a enero con tres días menos, por lo que tuvo el
-  promedio diario más alto.
+- **Monthly use:** March had the most trips, 8.1% above February. February
+  almost matched January with three fewer days, so it had the highest daily
+  average.
 
-| Mes | Viajes | Variación mensual | Viajes por día |
+| Month | Trips | Monthly change | Trips per day |
 | --- | --- | --- | --- |
-| Enero | 1,524,491 | | 49,177 |
-| Febrero | 1,527,836 | +0.2% | 54,566 |
-| Marzo | 1,652,295 | +8.1% | 53,300 |
+| January | 1,524,491 | | 49,177 |
+| February | 1,527,836 | +0.2% | 54,566 |
+| March | 1,652,295 | +8.1% | 53,300 |
 
-- **Horas pico entre semana:** el uso se concentra a las 8 de la mañana y a
-  las 6 de la tarde. Los viajes iniciados de 7:00 a 8:59 y de 17:00 a 18:59
-  suman el 31.5% de todos los viajes de lunes a viernes. El pico de la tarde
-  (17.6%) es mayor que el de la mañana (13.9%). La hora con más viajes del
-  trimestre es el martes a las 18:00, con 73,660.
-- **Fin de semana:** el patrón cambia. No hay pico de entrada ni de salida;
-  el uso sube despacio y alcanza su máximo al mediodía (domingo a las 12:00,
-  46,861 viajes; sábado a las 14:00, 41,977). Un día de fin de semana tiene
-  36,308 viajes en promedio, contra 58,760 de un día entre semana, y los
-  viajes duran más: 17.3 minutos en promedio, contra 14.6 entre semana.
-- **Viernes:** la tarde se adelanta. A las 15:00 hay casi tantos viajes
-  (61,308) como a las 18:00 (61,865).
-- **Horario:** no hay viajes entre la 1:00 y las 4:59, porque el servicio no
-  opera de madrugada.
+- **Weekday peak hours:** use concentrates at 8 a.m. and 6 p.m. Trips started
+  from 7:00 to 8:59 and from 17:00 to 18:59 add up to 31.5% of all weekday
+  trips. The evening peak (17.6%) is larger than the morning peak (13.9%). The
+  busiest hour of the quarter is Tuesday at 18:00, with 73,660 trips.
+- **Weekends:** the pattern changes. There is no commuting peak; use rises
+  slowly and peaks around midday (Sunday at 12:00, 46,861 trips; Saturday at
+  14:00, 41,977). A weekend day averages 36,308 trips, compared with 58,760 on
+  a weekday, and trips are longer: 17.3 minutes on average, versus 14.6 on
+  weekdays.
+- **Fridays:** the evening starts earlier. At 15:00 there are almost as many
+  trips (61,308) as at 18:00 (61,865).
+- **Operating hours:** there are no trips between 1:00 and 4:59, because the
+  service does not run overnight.
 
-- **Flujo diario:** el balance se invierte entre la mañana y la tarde, lo que
-  muestra un patrón de ida y vuelta al trabajo.
+- **Daily flow:** the balance flips between morning and evening, showing a
+  round-trip commuting pattern.
 
-| Estación | Mañana (6:00 a 9:59) | Tarde (16:00 a 20:59) |
+| Station | Morning (6:00 to 9:59) | Evening (16:00 to 20:59) |
 | --- | --- | --- |
 | 271-272 · Jesus Garcia y Carlos J. Meneses (Buenavista) | -8,925 | +26,515 |
 | 273-274 · Luis Donaldo Colosio y Jesus Garcia (Buenavista) | -8,775 | +12,970 |
 | 014 · Av. Paseo de la Reforma y Rio de la Plata | +7,940 | -4,032 |
 
-  En la mañana, Buenavista se vacía y las estaciones de Paseo de la Reforma y
-  Polanco se llenan: la gente llega en transporte o metro y termina su trayecto en
-  bicicleta hacia las zonas de oficinas. En la tarde ocurre lo contrario.
+  In the morning, Buenavista empties out and the stations along Paseo de la
+  Reforma and in Polanco fill up: people arrive by public transit or metro and finish
+  their trip by bike to the office districts. In the evening, the reverse
+  happens.
 
-- **Asimetría:** a Buenavista llegan en la tarde muchas más bicicletas de las
-  que salen de ahí en la mañana. Por eso acumula más de 20 mil bicicletas en
-  el trimestre, y el poniente acumula el déficit.
+- **Asymmetry:** far more bikes arrive at Buenavista in the evening than leave
+  it in the morning. That is why it accumulates more than 20,000 bikes over the
+  quarter, while the western stations accumulate the deficit.
 
-- **Usuarios:** las mujeres hacen el 27.7% de los viajes. El grupo de 25 a 34
-  años es el que más viaja, con cerca del doble de viajes que el de 35 a 44.
-- **Duración:** la mayoría de los viajes dura menos de 15 minutos; el rango más
-  frecuente es de 5 a 10 minutos y casi ninguno pasa de 45.
-- **Rutas:** no hay un corredor dominante. Las 10 rutas más usadas suman 17,340
-  viajes, el 0.4% del total. Varias aparecen en pares de ida y vuelta entre las
-  mismas estaciones (621 ↔ 618, 494 ↔ 486, 548 ↔ 498), con viajes de 5 a 12
-  minutos. La excepción es la 710 · Molino del Rey y Glorieta de la Lealtad,
-  donde muchos viajes empiezan y terminan en la misma estación y duran 37
-  minutos en promedio: son paseos, no traslados.
+- **Users:** women make 27.7% of trips. The 25 to 34 age group rides the most,
+  with about twice as many trips as the 35 to 44 group.
+- **Duration:** most trips last under 15 minutes; the most common range is 5 to
+  10 minutes, and almost none exceed 45.
+- **Routes:** there is no dominant corridor. The 10 most used routes add up to
+  17,340 trips, 0.4% of the total. Several appear as round-trip pairs between
+  the same stations (621 ↔ 618, 494 ↔ 486, 548 ↔ 498), with trips of 5 to 12
+  minutes. The exception is station 710 · Molino del Rey y Glorieta de la
+  Lealtad, where many trips start and end at the same station and last 37
+  minutes on average: these are leisure rides, not commutes.
 
-## Recomendación
+## Recommendation
 
-Programar la redistribución según la hora, no solo por estación:
+Schedule rebalancing by time of day, not only by station:
 
-1. **Antes de las 16:00, liberar espacios en Buenavista.** Es la estación que
-   más llegadas recibe en la tarde; si se llena, los usuarios no pueden
-   devolver la bicicleta.
-2. **Durante la noche, regresar bicicletas de Buenavista al poniente.** El
-   excedente de Buenavista cubre de sobra sus salidas de la mañana, y el
-   poniente (Polanco) es la zona que termina el día con faltantes.
-3. **En la mañana, tener espacios libres sobre Paseo de la Reforma.** Son las
-   estaciones que más bicicletas reciben en la hora de entrada al trabajo.
+1. **Before 16:00, free up docks at Buenavista.** It receives the most arrivals
+   in the evening; if it fills up, riders cannot return their bikes.
+2. **Overnight, move bikes from Buenavista back to the west.** Buenavista's
+   surplus more than covers its morning departures, and the west (Polanco) is
+   the area that ends the day short of bikes.
+3. **In the morning, keep docks free along Paseo de la Reforma.** These
+   stations receive the most bikes during the morning commute.
 
-## Datos
-Fuente: Datos abiertos de Ecobici (ecobici.cdmx.gob.mx/datos-abiertos)
-Fuente: Diccionario de datos y cicloestaciones Ecobici (https://www.datos.cdmx.gob.mx/dataset/cicloestaciones-ecobici-nuevo-sistema)
+## Data
 
-- Periodo: enero a marzo de 2026
-- Volumen: 4,707,285 viajes originales; 4,704,622 después de la limpieza
+- Trips: [Ecobici open data](https://ecobici.cdmx.gob.mx/datos-abiertos/)
+- Data dictionary and stations: [Ecobici stations, Mexico City Open Data Portal](https://www.datos.cdmx.gob.mx/dataset/cicloestaciones-ecobici-nuevo-sistema)
+- Period: January to March 2026
+- Volume: 4,707,285 original trips; 4,704,622 after cleaning
+- Station catalog: downloaded as a .dbf file and converted to Excel to load it
+  into Power BI
 
-- Catálogo de cicloestaciones: se descarga en formato .dbf y se convirtió a
-  Excel para cargarlo en Power BI
+## Data cleaning
 
-## Limpieza de datos
-Se eliminaron 2,663 registros (0.06% del total) con estas reglas:
+2,663 records (0.06% of the total) were removed with these rules:
 
-| Regla | Registros eliminados |
+| Rule | Records removed |
 | --- | --- |
-| Duración menor a 1 minuto o mayor a 180 minutos | 2,298 |
-| Estación de retiro o de arribo vacía | 0 |
-| Edad fuera del rango de 16 a 90 años | 289 |
-| Viajes iniciados el 31 de diciembre de 2025 | 76 |
+| Duration under 1 minute or over 180 minutes | 2,298 |
+| Missing departure or arrival station | 0 |
+| Age outside the 16 to 90 range | 289 |
+| Trips started on December 31, 2025 | 76 |
 
-Otras transformaciones en Power Query:
+Other transformations in Power Query:
 
-- Fechas leídas con configuración regional Español (México), porque vienen en
-  formato día/mes/año.
-- Identificadores de estación tratados como texto, para conservar los ceros a
-  la izquierda (`059`) y los identificadores dobles (`271-272`).
-- Columnas calculadas: duración en minutos, hora del día, grupo de edad y ruta.
-- Columna calculada en DAX `Ruta Nombre`, que muestra la ruta con los nombres
-  de las estaciones de origen y destino.
+- Dates parsed with the Spanish (Mexico) locale, because they come in
+  day/month/year format.
+- Station IDs kept as text, to preserve leading zeros (`059`) and double IDs
+  (`271-272`).
+- Calculated columns: duration in minutes, hour of day, age group and route.
+- A DAX calculated column, `Ruta Nombre`, showing each route with the names of
+  its origin and destination stations.
 
-## Modelo de datos
+## Data model
 
-Esquema de estrella con una tabla de hechos y tres dimensiones:
+Star schema with one fact table and three dimensions:
 
-| Tabla | Tipo | Contenido |
+| Table | Type | Contents |
 | --- | --- | --- |
-| Viajes | Hechos | Un renglón por viaje |
-| Estaciones | Dimensión | Identificador, nombre, colonia, alcaldía, latitud y longitud |
-| Calendario | Dimensión | Un renglón por día: año, mes, día de la semana y tipo de día |
-| Horas | Dimensión | 24 renglones: hora y franja horaria |
+| Viajes (Trips) | Fact | One row per trip |
+| Estaciones (Stations) | Dimension | ID, name, neighborhood, borough, latitude and longitude |
+| Calendario (Calendar) | Dimension | One row per day: year, month, weekday and day type |
+| Horas (Hours) | Dimension | 24 rows: hour and time slot |
 
-`Estaciones` se relaciona dos veces con `Viajes`: por estación de retiro
-(relación activa) y por estación de arribo (relación inactiva, que se activa
-en la medida `Llegadas` con `USERELATIONSHIP`).
+`Estaciones` is related to `Viajes` twice: by departure station (active
+relationship) and by arrival station (inactive relationship, activated in the
+`Llegadas` measure with `USERELATIONSHIP`).
 
-## Medidas DAX
+## DAX measures
 
-El reporte usa 9 medidas principales y 3 de apoyo. La principal es `Balance Neto` (llegadas menos
-salidas): un valor negativo indica que la estación pierde bicicletas y uno
-positivo, que las acumula. Todas están documentadas en
-[dax/medidas.md](dax/medidas.md).
+The report uses 9 main measures and 5 supporting ones. The key measure is
+`Balance Neto` (arrivals minus departures): a negative value means the station
+loses bikes, and a positive value means it accumulates them. All measures are
+documented, in Spanish, in [dax/medidas.md](dax/medidas.md).
 
-## Limitaciones
+## Limitations
 
-- El análisis cubre 3 meses, por lo que no refleja estacionalidad.
-- Además de M y F, la columna de género trae los valores "O" y "?", que el
-  portal de datos abiertos no documenta. Se conservaron tal cual; el porcentaje
-  de viajes de mujeres se calcula sobre el total, incluidos esos valores.
-- El balance neto mide el flujo de viajes, no cuántas bicicletas había en
-  cada estación.
-- 40 salidas y 18 llegadas corresponden a estaciones que no aparecen en el
-  catálogo de cicloestaciones y se muestran sin nombre.
-- Los archivos mensuales parecen organizarse por fecha de arribo, por lo que
-  faltan los viajes que iniciaron el 31 de marzo y terminaron el 1 de abril.
+- The analysis covers 3 months, so it does not capture seasonality.
+- Besides M and F, the gender column includes the values "O" and "?", which
+  the open data portal does not document. They were kept as they are; the share
+  of trips by women is calculated over the total, including those values.
+- The net balance measures trip flows, not how many bikes were at each station.
+- 40 departures and 18 arrivals belong to stations missing from the station
+  catalog and appear without a name.
+- The monthly files appear to be organized by arrival date, so trips that
+  started on March 31 and ended on April 1 are missing.
 
-## Herramientas
+## Tools
+
 Power BI Desktop, Power Query, DAX
 
-## Cómo reproducirlo
+## How to reproduce
 
-1. Descarga los CSV de viajes desde la fuente y colócalos en `data/raw/viajes/`.
-2. Descarga el catálogo de cicloestaciones (ver `data/README.md`).
-3. Abre `report/ecobici.pbix` y actualiza la ruta de la carpeta de datos.
-4. Actualiza los datos.
+1. Download the trip CSV files from the source and place them in
+   `data/raw/viajes/`.
+2. Download the station catalog (see `data/README.md`).
+3. Open `report/ecobici.pbix` and update the data folder path.
+4. Refresh the data.
 
-## Autor
+## Author
 
 **Alan Daniel Rojas Serrano** · [LinkedIn](https://www.linkedin.com/in/alan-daniel-rojas-serrano-9410b9358)
 
 ---
 
-Proyecto personal de análisis con datos abiertos. No está afiliado a Ecobici
-ni al Gobierno de la Ciudad de México.
+Personal project using open data. Not affiliated with Ecobici or the Mexico
+City Government.
